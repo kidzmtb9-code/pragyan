@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Orbit — Your learning space</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap');
+:root{--bg:#0b0d14;--panel:#131722;--panel2:#191f2d;--line:#252c3b;--text:#f2f4fa;--muted:#929bad;--purple:#9b8cff;--mint:#72e0c0;--yellow:#f4ca78}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 15% -10%,#29234d 0,transparent 38%),var(--bg);color:var(--text);font-family:'DM Sans',sans-serif;min-height:100vh}
+button,input{font:inherit}.shell{display:grid;grid-template-columns:245px 1fr;min-height:100vh}.sidebar{border-right:1px solid var(--line);padding:28px 18px;display:flex;flex-direction:column;gap:34px;background:#0c0f17cc}.brand{display:flex;align-items:center;gap:11px;padding:0 10px;font:800 20px Manrope}.brand-mark{width:34px;height:34px;border-radius:12px;background:linear-gradient(135deg,#a99cff,#6b5ce7);display:grid;place-items:center;color:#111;font-size:20px}.nav-label{color:#697386;font-size:10px;font-weight:700;letter-spacing:1.5px;padding:0 12px;margin-bottom:9px}.nav{display:grid;gap:6px}.nav button{border:0;background:transparent;color:#9ba4b6;text-align:left;padding:12px;border-radius:11px;cursor:pointer;display:flex;gap:12px;align-items:center}.nav button.active,.nav button:hover{background:#211f38;color:#fff}.nav .ico{width:19px;text-align:center}.side-bottom{margin-top:auto;background:linear-gradient(145deg,#22213a,#171c29);border:1px solid #35324f;border-radius:16px;padding:16px}.side-bottom p{color:var(--muted);font-size:12px;line-height:1.5}.side-bottom button{background:#9b8cff;color:#12121b;border:0;border-radius:9px;padding:9px 12px;font-weight:700;cursor:pointer;width:100%}
+main{padding:34px clamp(20px,4vw,58px);max-width:1450px;width:100%;margin:auto}.topbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:34px}.eyebrow{color:var(--mint);font-size:11px;letter-spacing:1.8px;font-weight:700}.date{color:var(--muted);font-size:13px}.profile{display:flex;align-items:center;gap:10px;color:#cbd1de;font-size:13px}.avatar{width:35px;height:35px;border-radius:50%;background:linear-gradient(135deg,#ffc98b,#a68aff);display:grid;place-items:center;color:#171421;font-weight:800}
+h1,h2,h3,p{margin-top:0}h1{font:800 clamp(29px,4vw,42px) Manrope;letter-spacing:-1.5px;margin:9px 0 7px} .sub{color:var(--muted);margin-bottom:0;font-size:14px}.toprow{display:flex;justify-content:space-between;align-items:end;margin-bottom:25px;gap:15px}.primary{background:var(--purple);color:#141321;border:0;border-radius:11px;padding:12px 17px;font-weight:800;cursor:pointer;box-shadow:0 8px 25px #8273ed30}.primary:hover{filter:brightness(1.1);transform:translateY(-1px)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:27px 0}.stat,.card{background:linear-gradient(145deg,#171c29,#121722);border:1px solid var(--line);border-radius:17px}.stat{padding:18px}.stat-top{display:flex;justify-content:space-between;color:var(--muted);font-size:12px}.stat strong{display:block;font:700 27px Manrope;margin-top:13px}.trend{color:var(--mint);font-size:11px;margin-top:5px}.stat-icon{font-size:18px;background:#24243a;padding:8px;border-radius:10px}
+.content{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(270px,.85fr);gap:17px}.card{padding:21px}.card-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:19px}.card h2{font:700 16px Manrope;margin:0}.muted{color:var(--muted);font-size:12px}.tasks{display:grid;gap:10px}.task{display:flex;align-items:center;gap:12px;padding:13px;background:#1a202d;border:1px solid #252d3d;border-radius:12px}.task input{appearance:none;width:19px;height:19px;border:1.5px solid #68738a;border-radius:6px;cursor:pointer;flex-shrink:0}.task input:checked{background:var(--mint);border-color:var(--mint)}.task input:checked:after{content:'✓';display:block;color:#101a1b;text-align:center;font-weight:900;font-size:13px}.task-copy{flex:1}.task-copy b{font-size:13px;font-weight:600}.task-copy small{display:block;color:var(--muted);font-size:11px;margin-top:4px}.tag{font-size:10px;padding:5px 8px;border-radius:20px;background:#282541;color:#bdb4ff}.tag.green{background:#17332f;color:var(--mint)}.progress-wrap{margin-top:19px}.progress-label{display:flex;justify-content:space-between;font-size:11px;color:var(--muted);margin-bottom:8px}.bar{height:7px;background:#292f3e;border-radius:10px;overflow:hidden}.bar span{display:block;height:100%;width:0;background:linear-gradient(90deg,#8b7cf2,#72e0c0);border-radius:10px;transition:width .3s}
+.focus{background:radial-gradient(circle at 50% 35%,#302c55,#1a1d2b 70%);border:1px solid #393454;border-radius:15px;padding:19px;text-align:center}.timer{font:800 49px Manrope;letter-spacing:-2px;margin:16px 0 4px}.focus p{color:#aeb4c5;font-size:12px}.timer-controls{display:flex;justify-content:center;gap:8px;margin-top:14px}.timer-controls button{border:1px solid #4a456c;background:#2b2843;color:#fff;border-radius:9px;padding:9px 13px;cursor:pointer;font-size:12px}.timer-controls .start{background:var(--purple);color:#111;border:0;font-weight:800}.quote{margin-top:16px;padding:15px;border-left:2px solid var(--mint);background:#151c25;border-radius:0 10px 10px 0;color:#c4cbd8;font-size:12px;line-height:1.6}.quote b{display:block;color:var(--mint);font-size:10px;letter-spacing:1px;margin-bottom:5px}
+.bottom-grid{display:grid;grid-template-columns:1fr 1fr;gap:17px;margin-top:17px}.subject{display:flex;align-items:center;gap:12px;margin:13px 0}.subject-icon{width:38px;height:38px;border-radius:11px;display:grid;place-items:center;background:#282541}.subject-info{flex:1}.subject-info b{font-size:12px}.subject-info small{display:block;color:var(--muted);font-size:10px;margin-top:3px}.mini-bar{width:75px;height:5px;background:#2a3040;border-radius:8px;overflow:hidden}.mini-bar i{display:block;height:100%;background:var(--mint)}
+.activity{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid #252c39;font-size:12px}.activity:last-child{border:0}.activity span:last-child{color:var(--muted);font-size:10px}
+.toast{position:fixed;bottom:22px;right:22px;background:#20283a;border:1px solid #38435b;padding:12px 16px;border-radius:12px;color:#e9efff;font-size:13px;opacity:0;transform:translateY(10px);transition:.25s;pointer-events:none}.toast.show{opacity:1;transform:translateY(0)}
+@media(max-width:900px){.shell{grid-template-columns:75px 1fr}.sidebar{padding:24px 10px}.brand{justify-content:center;padding:0}.brand-name,.nav-label,.nav button span:not(.ico),.side-bottom{display:none}.nav button{justify-content:center;padding:13px}.stats{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:650px){.shell{display:block}.sidebar{position:sticky;top:0;z-index:4;height:62px;border-right:0;border-bottom:1px solid var(--line);padding:10px 15px;display:flex;flex-direction:row;justify-content:space-between;align-items:center}.brand{padding:0}.brand-name{display:block}.nav{display:flex;gap:2px}.nav button{padding:10px}.nav button span:not(.ico){display:none}main{padding:25px 16px}.topbar{margin-bottom:24px}.toprow{align-items:start;flex-direction:column}.stats{gap:9px}.stat{padding:14px}.stat strong{font-size:23px}.content,.bottom-grid{grid-template-columns:1fr}.profile{display:none}.date{font-size:11px}}
+</style>
+</head>
+<body>
+<div class="shell">
+<aside class="sidebar">
+  <div class="brand"><div class="brand-mark">✦</div><span class="brand-name">orbit</span></div>
+  <div><div class="nav-label">WORKSPACE</div><nav class="nav">
+    <button class="active" data-page="overview"><span class="ico">◫</span><span>Overview</span></button>
+    <button data-page="tasks"><span class="ico">☑</span><span>My tasks</span></button>
+    <button data-page="focus"><span class="ico">◷</span><span>Focus room</span></button>
+    <button data-page="subjects"><span class="ico">▤</span><span>Subjects</span></button>
+  </nav></div>
+  <div class="side-bottom"><div style="font-size:20px">✧</div><b style="font-size:13px">Small steps add up.</b><p>Build a little momentum every day. Your future self will thank you.</p><button onclick="addTask()">＋ Add a task</button></div>
+</aside>
+<main>
+  <div class="topbar"><div><div class="eyebrow">YOUR PERSONAL LEARNING SPACE</div><div class="date" id="today"></div></div><div class="profile"><div class="avatar">Y</div><span>Welcome back</span></div></div>
+  <section class="toprow"><div><h1>Make today count<span style="color:var(--purple)">.</span></h1><p class="sub">A little progress each day adds up to big results.</p></div><button class="primary" onclick="addTask()">＋ New task</button></section>
+  <section class="stats">
+    <div class="stat"><div class="stat-top">Tasks completed <span class="stat-icon">✓</span></div><strong id="completedCount">0 / 4</strong><div class="trend">Keep your momentum going</div></div>
+    <div class="stat"><div class="stat-top">Focus time <span class="stat-icon">◷</span></div><strong id="focusTotal">0 min</strong><div class="trend">Every minute matters</div></div>
+    <div class="stat"><div class="stat-top">Current streak <span class="stat-icon">✧</span></div><strong>3 days</strong><div class="trend">You're building a habit</div></div>
+    <div class="stat"><div class="stat-top">Weekly goal <span class="stat-icon">◎</span></div><strong>65%</strong><div class="trend">5 of 8 study sessions</div></div>
+  </section>
+  <section class="content">
+    <div class="card">
+      <div class="card-head"><h2>Today's plan</h2><span class="muted" id="taskDate">YOUR CHECKLIST</span></div>
+      <div class="tasks" id="tasks">
+        <label class="task"><input type="checkbox"><span class="task-copy"><b>Review yesterday's notes</b><small>15 minutes · Warm up</small></span><span class="tag">Easy</span></label>
+        <label class="task"><input type="checkbox"><span class="task-copy"><b>Practice mathematics</b><small>30 minutes · Problem solving</small></span><span class="tag green">Study</span></label>
+        <label class="task"><input type="checkbox"><span class="task-copy"><b>Learn something about coding</b><small>25 minutes · Build a skill</small></span><span class="tag">Learn</span></label>
+        <label class="task"><input type="checkbox"><span class="task-copy"><b>Read for 10 minutes</b><small>10 minutes · Wind down</small></span><span class="tag green">Reading</span></label>
+      </div>
+      <div class="progress-wrap"><div class="progress-label"><span>Daily progress</span><b id="progressText">0% complete</b></div><div class="bar"><span id="progressBar"></span></div></div>
+    </div>
+    <div class="card">
+      <div class="card-head"><h2>Focus room</h2><span class="tag green">POMODORO</span></div>
+      <div class="focus"><div class="muted">TIME TO FOCUS</div><div class="timer" id="timer">25:00</div><p id="timerLabel">One thing at a time. You've got this.</p><div class="timer-controls"><button class="start" id="toggleTimer" onclick="toggleTimer()">Start focus</button><button onclick="resetTimer()">Reset</button></div></div>
+      <div class="quote"><b>A THOUGHT TO KEEP</b>“The secret of getting ahead is getting started.”</div>
+    </div>
+  </section>
+  <section class="bottom-grid">
+    <div class="card"><div class="card-head"><h2>Your subjects</h2><span class="muted">THIS WEEK</span></div>
+      <div class="subject"><div class="subject-icon">∑</div><div class="subject-info"><b>Mathematics</b><small>3 study sessions</small></div><div class="mini-bar"><i style="width:78%"></i></div></div>
+      <div class="subject"><div class="subject-icon">⌘</div><div class="subject-info"><b>Computer science</b><small>2 study sessions</small></div><div class="mini-bar"><i style="width:58%"></i></div></div>
+      <div class="subject"><div class="subject-icon">文</div><div class="subject-info"><b>English</b><small>1 study session</small></div><div class="mini-bar"><i style="width:35%"></i></div></div>
+    </div>
+    <div class="card"><div class="card-head"><h2>Recent activity</h2><span class="muted">LATEST</span></div>
+      <div class="activity"><span>✦ Started a fresh study week</span><span>Today</span></div>
+      <div class="activity"><span>✓ Completed a focus session</span><span>Yesterday</span></div>
+      <div class="activity"><span>▤ Added computer science</span><span>2 days ago</span></div>
+      <div class="activity"><span>◎ Reached a 3-day streak</span><span>3 days ago</span></div>
+    </div>
+  </section>
+  <p style="text-align:center;color:#606a7d;font-size:10px;margin:28px 0 0">ORBIT · YOUR SPACE TO GROW · MADE FOR YOUR NEXT BIG THING</p>
+</main>
+</div><div class="toast" id="toast"></div>
+<script>
+const today=new Date();document.getElementById('today').textContent=today.toLocaleDateString(undefined,{weekday:'long',month:'long',day:'numeric',year:'numeric'});
+document.getElementById('taskDate').textContent=today.toLocaleDateString(undefined,{month:'short',day:'numeric'}).toUpperCase();
+const tasks=document.getElementById('tasks');
+function updateProgress(){const boxes=[...tasks.querySelectorAll('input[type=checkbox]')];const done=boxes.filter(x=>x.checked).length;const pct=boxes.length?Math.round(done/boxes.length*100):0;document.getElementById('completedCount').textContent=`${done} / ${boxes.length}`;document.getElementById('progressText').textContent=pct+'% complete';document.getElementById('progressBar').style.width=pct+'%';}
+tasks.addEventListener('change',updateProgress);
+function toast(msg){const el=document.getElementById('toast');el.textContent=msg;el.classList.add('show');setTimeout(()=>el.classList.remove('show'),2200)}
+function addTask(){const name=prompt('What would you like to work on?');if(!name||!name.trim())return;const label=document.createElement('label');label.className='task';label.innerHTML='<input type="checkbox"><span class="task-copy"><b></b><small>New task · Make it happen</small></span><span class="tag">New</span>';label.querySelector('b').textContent=name.trim();tasks.appendChild(label);updateProgress();toast('Task added to your plan ✦')}
+let seconds=25*60,interval=null,totalMinutes=0;
+function renderTimer(){document.getElementById('timer').textContent=String(Math.floor(seconds/60)).padStart(2,'0')+':'+String(seconds%60).padStart(2,'0')}
+function toggleTimer(){const btn=document.getElementById('toggleTimer');if(interval){clearInterval(interval);interval=null;btn.textContent='Resume';document.getElementById('timerLabel').textContent='Paused. Take a breath.';return}btn.textContent='Pause';document.getElementById('timerLabel').textContent='Stay with it. You are doing great.';interval=setInterval(()=>{seconds--;renderTimer();if(seconds<=0){clearInterval(interval);interval=null;totalMinutes+=25;document.getElementById('focusTotal').textContent=totalMinutes+' min';btn.textContent='Start focus';document.getElementById('timerLabel').textContent='Session complete. Take a short break!';toast('Focus session complete 🎉')}},1000)}
+function resetTimer(){clearInterval(interval);interval=null;seconds=25*60;renderTimer();document.getElementById('toggleTimer').textContent='Start focus';document.getElementById('timerLabel').textContent='One thing at a time. You’ve got this.'}
+document.querySelectorAll('.nav button').forEach(btn=>btn.addEventListener('click',()=>{document.querySelectorAll('.nav button').forEach(b=>b.classList.remove('active'));btn.classList.add('active');const target=btn.dataset.page;const map={overview:'.toprow',tasks:'.content .card:first-child',focus:'.content .card:last-child',subjects:'.bottom-grid .card:first-child'};document.querySelector(map[target]).scrollIntoView({behavior:'smooth',block:'center'})}));
+updateProgress();
+</script>
+</body></html>
